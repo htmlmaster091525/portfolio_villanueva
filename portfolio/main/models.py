@@ -18,11 +18,8 @@ class Profile(models.Model):
 
 class Skill(models.Model):
     name = models.CharField(max_length=100)
-    icon = models.CharField(
-        max_length=100,
-        blank=True,
-        help_text="Font Awesome class e.g. fab fa-python"
-    )
+    icon  = models.CharField(max_length=100, blank=True,
+        help_text="Font Awesome class e.g. fab fa-python")
     level = models.PositiveIntegerField(
         default=80,
         help_text="Skill level percentage (0–100)"
@@ -55,15 +52,11 @@ class Project(models.Model):
 
 class Education(models.Model):
     school = models.CharField(max_length=200)
-    degree = models.CharField(max_length=200)
-    year_attended = models.CharField(
-        max_length=50,
-        help_text="e.g. 2020 – 2024"
-    )
+    year_attended = models.CharField(max_length=50, help_text="e.g. 2020 – 2024")
     order = models.PositiveIntegerField(default=0)
 
     def __str__(self):
-        return f"{self.degree} — {self.school}"
+        return f"{self.school}"  
 
     class Meta:
         ordering = ['-order']

@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Villanueva | Portfolio</title>
+  <title>Portfolio</title>
   {% load static %}
   <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
-    <div class="nav-brand">V<span class="accent">.</span></div>
-    <ul class="nav-links">
+    <div class="nav-logo">Portfolio<span class="logo-dot">.</span></div>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -22,253 +30,203 @@
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger"><i class="fa fa-bars"></i></button>
   </nav>
 
-  <!-- HOME -->
+  <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero-bg-glow"></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">Hello, I'm</p>
-      <h1 class="hero-name">
-        {% for profile in profiles %}{{ profile.name }}{% empty %}Your Name{% endfor %}
-      </h1>
-      <p class="hero-tagline">
-        {% for profile in profiles %}{{ profile.tagline }}{% empty %}Full-Stack Developer &amp; Problem Solver{% endfor %}
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    <div class="grain"></div>
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="availability-badge">
+        </div>
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 class="hero-name">{{ profile.name|default:"Your Name" }}</h1>
+        <p class="hero-tagline">
+          <span class="typewriter" data-text="{{ profile.tagline|default:'Your tagline here' }}"></span><span class="type-cursor">|</span>
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        {% if profile and profile.photo %}
+          <img src="{{ profile.photo.url }}" alt="Profile" class="hero-photo" />
+        {% else %}
+          <div class="hero-photo-empty"><i class="fa fa-user"></i></div>
+        {% endif %}
+        <div class="photo-ring"></div>
       </div>
     </div>
-    <div class="hero-image-wrap">
-      {% for profile in profiles %}
-        {% if profile.photo %}
-          <img src="{{ profile.photo.url }}" alt="Profile Photo" class="hero-photo" />
-        {% else %}
-          <div class="hero-photo-placeholder"><i class="fa fa-user"></i></div>
-        {% endif %}
-      {% empty %}
-        <div class="hero-photo-placeholder"><i class="fa fa-user"></i></div>
-      {% endfor %}
-      <div class="hero-photo-ring"></div>
-    </div>
-    <div class="scroll-hint">
+    <div class="hero-scroll-hint">
       <span>Scroll</span>
-      <div class="scroll-line"></div>
+      <div class="scroll-line"><div class="scroll-line-fill"></div></div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="section" id="about">
+  <section class="section section-alt" id="about">
+    <div class="grain grain-sm"></div>
     <div class="container">
-      <div class="section-label">01 / About</div>
-      <h2 class="section-title">Who I <span class="accent">Am</span></h2>
+      <div class="section-header">
+        <p class="section-tag">01 — About Me</p>
+        <h2 class="section-title">Background <span class="amp">&amp;</span> Goals</h2>
+        <div class="title-line"></div>
+      </div>
       <div class="about-grid">
-        <div class="about-text">
-          {% for profile in profiles %}
-            <p>{{ profile.background }}</p>
-            <p class="about-goals">{{ profile.career_goals }}</p>
-          {% empty %}
-            <p>I am a passionate developer with a love for building clean, efficient, and user-friendly web applications. I enjoy turning complex problems into simple, beautiful solutions.</p>
-            <p class="about-goals">My goal is to grow as a full-stack developer while contributing to meaningful projects that make a difference.</p>
-          {% endfor %}
+        <div class="card reveal">
+          <div class="card-icon"><i class="fa fa-user"></i></div>
+          <h3>Background</h3>
+          <p>{{ profile.background|default:"Add your background in the admin panel." }}</p>
         </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <span class="stat-num">3+</span>
-            <span class="stat-label">Years Learning</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">10+</span>
-            <span class="stat-label">Projects Built</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">5+</span>
-            <span class="stat-label">Technologies</span>
-          </div>
+        <div class="card reveal">
+          <div class="card-icon"><i class="fa fa-bullseye"></i></div>
+          <h3>Career Goals</h3>
+          <p>{{ profile.career_goals|default:"Add your career goals in the admin panel." }}</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SKILLS -->
-  <section class="section section-dark" id="skills">
+  <section class="section" id="skills">
     <div class="container">
-      <div class="section-label">02 / Skills</div>
-      <h2 class="section-title">What I <span class="accent">Know</span></h2>
+      <div class="section-header">
+        <p class="section-tag">02 — Skills</p>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="title-line"></div>
+      </div>
       <div class="skills-grid">
         {% for skill in skills %}
-        <div class="skill-card">
-          <div class="skill-icon">
-            {% if skill.icon %}<i class="{{ skill.icon }}"></i>{% else %}<i class="fa fa-code"></i>{% endif %}
+        <div class="skill-card reveal">
+          <div class="skill-top">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct" data-target="{{ skill.level }}">0%</span>
           </div>
-          <span class="skill-name">{{ skill.name }}</span>
-          <div class="skill-bar-wrap">
-            <div class="skill-bar" style="width: {{ skill.level }}%"></div>
+          <div class="skill-track">
+            <div class="skill-fill" data-level="{{ skill.level }}"></div>
           </div>
-          <span class="skill-level">{{ skill.level }}%</span>
         </div>
         {% empty %}
-        {% for s in "Python,Django,HTML,CSS,JavaScript,MySQL,Git,Bootstrap"|split:"," %}
-        <div class="skill-card">
-          <div class="skill-icon"><i class="fa fa-code"></i></div>
-          <span class="skill-name">{{ s }}</span>
-          <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
-          <span class="skill-level">80%</span>
-        </div>
-        {% endfor %}
+        <p class="empty-note">No skills added yet. Add them via the admin panel.</p>
         {% endfor %}
       </div>
     </div>
   </section>
 
   <!-- PROJECTS -->
-  <section class="section" id="projects">
+  <section class="section section-alt" id="projects">
+    <div class="grain grain-sm"></div>
     <div class="container">
-      <div class="section-label">03 / Projects</div>
-      <h2 class="section-title">What I've <span class="accent">Built</span></h2>
+      <div class="section-header">
+        <p class="section-tag">03 — Projects</p>
+        <h2 class="section-title">My Work</h2>
+        <div class="title-line"></div>
+      </div>
       <div class="projects-grid">
         {% for project in projects %}
-        <div class="project-card">
-          <div class="project-num">0{{ forloop.counter }}</div>
-          <h3 class="project-title">{{ project.title }}</h3>
-          <p class="project-desc">{{ project.description }}</p>
-          <div class="project-tools">
+        <div class="card project-card reveal">
+          <div class="card-glow"></div>
+          <div class="project-top">
+            <span class="project-num">{{ forloop.counter|stringformat:"02d" }}</span>
+            <h3>{{ project.title }}</h3>
+          </div>
+          <p>{{ project.description }}</p>
+          <div class="tags">
             {% for tool in project.tools_used.split %}
-            <span class="tool-tag">{{ tool }}</span>
+            <span class="tag">{{ tool }}</span>
             {% endfor %}
           </div>
           {% if project.github_link %}
           <a href="{{ project.github_link }}" target="_blank" class="project-link">
-            <i class="fab fa-github"></i> View on GitHub
+            <i class="fab fa-github"></i> View on GitHub <i class="fa fa-arrow-right link-arrow"></i>
           </a>
           {% endif %}
         </div>
         {% empty %}
-        <div class="project-card">
-          <div class="project-num">01</div>
-          <h3 class="project-title">Portfolio Website</h3>
-          <p class="project-desc">A personal portfolio built with Django, featuring dynamic content management through the admin panel and a clean dark UI.</p>
-          <div class="project-tools">
-            <span class="tool-tag">Django</span>
-            <span class="tool-tag">Python</span>
-            <span class="tool-tag">HTML/CSS</span>
-          </div>
-          <a href="#" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
-        <div class="project-card">
-          <div class="project-num">02</div>
-          <h3 class="project-title">Task Management App</h3>
-          <p class="project-desc">A web-based task manager with user authentication, CRUD operations, and priority filtering built using Django.</p>
-          <div class="project-tools">
-            <span class="tool-tag">Django</span>
-            <span class="tool-tag">MySQL</span>
-            <span class="tool-tag">Bootstrap</span>
-          </div>
-          <a href="#" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
-        <div class="project-card">
-          <div class="project-num">03</div>
-          <h3 class="project-title">Student Grade Tracker</h3>
-          <p class="project-desc">An academic grade tracking system allowing students and teachers to manage and view grades efficiently.</p>
-          <div class="project-tools">
-            <span class="tool-tag">Python</span>
-            <span class="tool-tag">SQLite</span>
-            <span class="tool-tag">HTML</span>
-          </div>
-          <a href="#" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
-        </div>
+        <p class="empty-note">No projects added yet. Add them via the admin panel.</p>
         {% endfor %}
       </div>
     </div>
   </section>
 
   <!-- EDUCATION -->
-  <section class="section section-dark" id="education">
+  <section class="section" id="education">
     <div class="container">
-      <div class="section-label">04 / Education</div>
-      <h2 class="section-title">Where I <span class="accent">Learned</span></h2>
-      <div class="edu-timeline">
+      <div class="section-header">
+        <p class="section-tag">04 — Education</p>
+        <h2 class="section-title">Academic Background</h2>
+        <div class="title-line"></div>
+      </div>
+      <div class="edu-list">
         {% for edu in education %}
-        <div class="edu-card">
-          <div class="edu-dot"></div>
-          <div class="edu-body">
-            <span class="edu-year">{{ edu.year_attended }}</span>
-            <h3 class="edu-school">{{ edu.school }}</h3>
-            <p class="edu-degree">{{ edu.degree }}</p>
+        <div class="edu-card reveal">
+          <div class="edu-year">{{ edu.year_attended }}</div>
+          <div class="edu-divider"></div>
+          <div class="edu-info">
+            <h3>{{ edu.school }}</h3>
+            {% if edu.degree %}<p>{{ edu.degree }}</p>{% endif %}
           </div>
         </div>
         {% empty %}
-        <div class="edu-card">
-          <div class="edu-dot"></div>
-          <div class="edu-body">
-            <span class="edu-year">2022 – Present</span>
-            <h3 class="edu-school">Your University Name</h3>
-            <p class="edu-degree">Bachelor of Science in Information Technology</p>
-          </div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-dot"></div>
-          <div class="edu-body">
-            <span class="edu-year">2018 – 2022</span>
-            <h3 class="edu-school">Your Senior High School</h3>
-            <p class="edu-degree">STEM Strand</p>
-          </div>
-        </div>
+        <p class="empty-note">No education entries yet. Add them via the admin panel.</p>
         {% endfor %}
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="section" id="contact">
+  <section class="section section-alt" id="contact">
+    <div class="grain grain-sm"></div>
     <div class="container">
-      <div class="section-label">05 / Contact</div>
-      <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+      <div class="section-header">
+        <p class="section-tag">05 — Contact</p>
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="title-line"></div>
+      </div>
       <div class="contact-grid">
         <div class="contact-info">
-          <p class="contact-intro">Have a project in mind or just want to say hi? Feel free to reach out!</p>
-          {% for contact in contacts %}
-          <div class="contact-item">
-            <i class="fa fa-envelope"></i>
-            <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
-          </div>
-          {% if contact.github %}
-          <div class="contact-item">
-            <i class="fab fa-github"></i>
-            <a href="{{ contact.github }}" target="_blank">{{ contact.github }}</a>
-          </div>
+          {% if contact %}
+            {% if contact.email %}
+            <a href="mailto:{{ contact.email }}" class="contact-item reveal">
+              <span class="c-icon"><i class="fa fa-envelope"></i></span>
+              <span>{{ contact.email }}</span>
+              <i class="fa fa-arrow-right c-arrow"></i>
+            </a>
+            {% endif %}
+            {% if contact.github %}
+            <a href="{{ contact.github }}" target="_blank" class="contact-item reveal">
+              <span class="c-icon"><i class="fab fa-github"></i></span>
+              <span>GitHub</span>
+              <i class="fa fa-arrow-right c-arrow"></i>
+            </a>
+            {% endif %}
+            {% if contact.linkedin %}
+            <a href="{{ contact.linkedin }}" target="_blank" class="contact-item reveal">
+              <span class="c-icon"><i class="fab fa-linkedin"></i></span>
+              <span>LinkedIn</span>
+              <i class="fa fa-arrow-right c-arrow"></i>
+            </a>
+            {% endif %}
+          {% else %}
+          <p class="empty-note">Add your contact info via the admin panel.</p>
           {% endif %}
-          {% if contact.linkedin %}
-          <div class="contact-item">
-            <i class="fab fa-linkedin"></i>
-            <a href="{{ contact.linkedin }}" target="_blank">LinkedIn Profile</a>
-          </div>
-          {% endif %}
-          {% empty %}
-          <div class="contact-item">
-            <i class="fa fa-envelope"></i>
-            <a href="mailto:your.email@example.com">your.email@example.com</a>
-          </div>
-          <div class="contact-item">
-            <i class="fab fa-github"></i>
-            <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a>
-          </div>
-          {% endfor %}
         </div>
-        <form class="contact-form" method="post" action="#contact">
+        <form class="contact-form reveal" method="post" action="#contact">
           {% csrf_token %}
-          <div class="form-group">
-            <input type="text" name="name" placeholder="Your Name" required />
+          <div class="field">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required />
           </div>
-          <div class="form-group">
-            <input type="email" name="email" placeholder="Your Email" required />
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" required />
           </div>
-          <div class="form-group">
-            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+          <div class="field">
+            <label>Message</label>
+            <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Send Message <i class="fa fa-paper-plane"></i></button>
         </form>
@@ -278,8 +236,9 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2025 Villanueva Portfolio. Built with Django &amp; ❤️</p>
+    <div class="container footer-inner">
+      <p class="footer-logo">Portfolio<span class="logo-dot">.</span></p>
+      <p>&copy; 2025 — Built with Django</p>
     </div>
   </footer>
 

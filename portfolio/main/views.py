@@ -4,10 +4,10 @@ from .models import Profile, Skill, Project, Education, Contact
 
 def home(request):
     context = {
-        'profiles': Profile.objects.all(),
+        'profile': Profile.objects.first(),
         'skills': Skill.objects.all(),
         'projects': Project.objects.all(),
         'education': Education.objects.all(),
-        'contacts': Contact.objects.all(),
+        'contact': Contact.objects.first(),
     }
     return render(request, 'home.html', context)

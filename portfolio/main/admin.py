@@ -9,7 +9,7 @@ class ProfileAdmin(admin.ModelAdmin):
 
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-    list_display = ('name', 'level', 'order')
+    list_display = ('name', 'icon', 'level', 'order')
     list_editable = ('level', 'order')
     ordering = ('order',)
 
@@ -22,7 +22,7 @@ class ProjectAdmin(admin.ModelAdmin):
 
 @admin.register(Education)
 class EducationAdmin(admin.ModelAdmin):
-    list_display = ('school', 'degree', 'year_attended', 'order')
+    list_display = ('school', 'year_attended', 'order')
     list_editable = ('order',)
 
 
