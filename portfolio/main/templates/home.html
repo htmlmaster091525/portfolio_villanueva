@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Villanueva | Portfolio</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">V<span class="accent">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Hello, I'm</p>
+      <h1 class="hero-name">
+        {% for profile in profiles %}{{ profile.name }}{% empty %}Your Name{% endfor %}
+      </h1>
+      <p class="hero-tagline">
+        {% for profile in profiles %}{{ profile.tagline }}{% empty %}Full-Stack Developer &amp; Problem Solver{% endfor %}
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      {% for profile in profiles %}
+        {% if profile.photo %}
+          <img src="{{ profile.photo.url }}" alt="Profile Photo" class="hero-photo" />
+        {% else %}
+          <div class="hero-photo-placeholder"><i class="fa fa-user"></i></div>
+        {% endif %}
+      {% empty %}
+        <div class="hero-photo-placeholder"><i class="fa fa-user"></i></div>
+      {% endfor %}
+      <div class="hero-photo-ring"></div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-label">01 / About</div>
+      <h2 class="section-title">Who I <span class="accent">Am</span></h2>
+      <div class="about-grid">
+        <div class="about-text">
+          {% for profile in profiles %}
+            <p>{{ profile.background }}</p>
+            <p class="about-goals">{{ profile.career_goals }}</p>
+          {% empty %}
+            <p>I am a passionate developer with a love for building clean, efficient, and user-friendly web applications. I enjoy turning complex problems into simple, beautiful solutions.</p>
+            <p class="about-goals">My goal is to grow as a full-stack developer while contributing to meaningful projects that make a difference.</p>
+          {% endfor %}
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Years Learning</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Projects Built</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Technologies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <div class="section-label">02 / Skills</div>
+      <h2 class="section-title">What I <span class="accent">Know</span></h2>
+      <div class="skills-grid">
+        {% for skill in skills %}
+        <div class="skill-card">
+          <div class="skill-icon">
+            {% if skill.icon %}<i class="{{ skill.icon }}"></i>{% else %}<i class="fa fa-code"></i>{% endif %}
+          </div>
+          <span class="skill-name">{{ skill.name }}</span>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="width: {{ skill.level }}%"></div>
+          </div>
+          <span class="skill-level">{{ skill.level }}%</span>
+        </div>
+        {% empty %}
+        {% for s in "Python,Django,HTML,CSS,JavaScript,MySQL,Git,Bootstrap"|split:"," %}
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa fa-code"></i></div>
+          <span class="skill-name">{{ s }}</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+          <span class="skill-level">80%</span>
+        </div>
+        {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-label">03 / Projects</div>
+      <h2 class="section-title">What I've <span class="accent">Built</span></h2>
+      <div class="projects-grid">
+        {% for project in projects %}
+        <div class="project-card">
+          <div class="project-num">0{{ forloop.counter }}</div>
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.description }}</p>
+          <div class="project-tools">
+            {% for tool in project.tools_used.split %}
+            <span class="tool-tag">{{ tool }}</span>
+            {% endfor %}
+          </div>
+          {% if project.github_link %}
+          <a href="{{ project.github_link }}" target="_blank" class="project-link">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+          {% endif %}
+        </div>
+        {% empty %}
+        <div class="project-card">
+          <div class="project-num">01</div>
+          <h3 class="project-title">Portfolio Website</h3>
+          <p class="project-desc">A personal portfolio built with Django, featuring dynamic content management through the admin panel and a clean dark UI.</p>
+          <div class="project-tools">
+            <span class="tool-tag">Django</span>
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">HTML/CSS</span>
+          </div>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+        </div>
+        <div class="project-card">
+          <div class="project-num">02</div>
+          <h3 class="project-title">Task Management App</h3>
+          <p class="project-desc">A web-based task manager with user authentication, CRUD operations, and priority filtering built using Django.</p>
+          <div class="project-tools">
+            <span class="tool-tag">Django</span>
+            <span class="tool-tag">MySQL</span>
+            <span class="tool-tag">Bootstrap</span>
+          </div>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+        </div>
+        <div class="project-card">
+          <div class="project-num">03</div>
+          <h3 class="project-title">Student Grade Tracker</h3>
+          <p class="project-desc">An academic grade tracking system allowing students and teachers to manage and view grades efficiently.</p>
+          <div class="project-tools">
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">SQLite</span>
+            <span class="tool-tag">HTML</span>
+          </div>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section section-dark" id="education">
+    <div class="container">
+      <div class="section-label">04 / Education</div>
+      <h2 class="section-title">Where I <span class="accent">Learned</span></h2>
+      <div class="edu-timeline">
+        {% for edu in education %}
+        <div class="edu-card">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <span class="edu-year">{{ edu.year_attended }}</span>
+            <h3 class="edu-school">{{ edu.school }}</h3>
+            <p class="edu-degree">{{ edu.degree }}</p>
+          </div>
+        </div>
+        {% empty %}
+        <div class="edu-card">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <span class="edu-year">2022 – Present</span>
+            <h3 class="edu-school">Your University Name</h3>
+            <p class="edu-degree">Bachelor of Science in Information Technology</p>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <span class="edu-year">2018 – 2022</span>
+            <h3 class="edu-school">Your Senior High School</h3>
+            <p class="edu-degree">STEM Strand</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-label">05 / Contact</div>
+      <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="contact-intro">Have a project in mind or just want to say hi? Feel free to reach out!</p>
+          {% for contact in contacts %}
+          <div class="contact-item">
+            <i class="fa fa-envelope"></i>
+            <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+          </div>
+          {% if contact.github %}
+          <div class="contact-item">
+            <i class="fab fa-github"></i>
+            <a href="{{ contact.github }}" target="_blank">{{ contact.github }}</a>
+          </div>
+          {% endif %}
+          {% if contact.linkedin %}
+          <div class="contact-item">
+            <i class="fab fa-linkedin"></i>
+            <a href="{{ contact.linkedin }}" target="_blank">LinkedIn Profile</a>
+          </div>
+          {% endif %}
+          {% empty %}
+          <div class="contact-item">
+            <i class="fa fa-envelope"></i>
+            <a href="mailto:your.email@example.com">your.email@example.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-github"></i>
+            <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a>
+          </div>
+          {% endfor %}
+        </div>
+        <form class="contact-form" method="post" action="#contact">
+          {% csrf_token %}
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Your Email" required />
+          </div>
+          <div class="form-group">
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message <i class="fa fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Villanueva Portfolio. Built with Django &amp; ❤️</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
